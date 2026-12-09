@@ -35,13 +35,13 @@ jobs:
 
       - name: Resolve native quarantined Rust
         id: compiler
-        uses: codeandsolder/ci-workflows/.github/actions/resolve-rust-toolchain@1e56d0136a426d2aff1096e95e66f4aea6ffff50 # main
+        uses: codeandsolder/ci-workflows/.github/actions/resolve-rust-toolchain@a168497a19c0ea02ea9da119da9af8afdfc53271 # main
 
       - name: Install Rust
         run: rustup toolchain install "${{ steps.compiler.outputs.channel }}" --profile minimal --no-self-update
 
       - name: Setup mandatory sccache
-        uses: codeandsolder/ci-workflows/.github/actions/setup-sccache@1e56d0136a426d2aff1096e95e66f4aea6ffff50 # main
+        uses: codeandsolder/ci-workflows/.github/actions/setup-sccache@a168497a19c0ea02ea9da119da9af8afdfc53271 # main
         with:
           rust-toolchain: "${{ steps.compiler.outputs.channel }}"
 
@@ -68,4 +68,4 @@ jobs:
 
       - name: Finalize mandatory sccache
         if: always()
-        uses: codeandsolder/ci-workflows/.github/actions/finalize-sccache@1e56d0136a426d2aff1096e95e66f4aea6ffff50 # main
+        uses: codeandsolder/ci-workflows/.github/actions/finalize-sccache@a168497a19c0ea02ea9da119da9af8afdfc53271 # main
