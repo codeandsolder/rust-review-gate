@@ -9,7 +9,7 @@ description = "Lean Rust-focused pull-request quality gate using deterministic c
 [dependencies]
 anyhow = "1.0"
 clap = { version = "4.5", features = ["derive"] }
-wreq = { git = "https://github.com/codeandsolder/wreq-exp.git", rev = "8d7dd65e442f1c09f4d924a6b51462b410bbf525", features = ["json"] }
+wreq = { git = "https://github.com/codeandsolder/wreq-exp.git", rev = "ef6281916771b753d50a3d098332581814f31deb", features = ["json"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 tokio = { version = "1.48", features = ["macros", "rt-multi-thread", "time"] }
