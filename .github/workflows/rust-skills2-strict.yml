@@ -14,11 +14,11 @@ permissions:
 
 jobs:
   strict-rust:
-    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@f183969592b85ad2f94efc72735644f228e70109 # main
+    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@bcf653d846bf5eae23ccd9ea25ef5fd8fb8c0a00 # main
 
   tests:
     name: Native nightly tests
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@86399778ef5227b16632892d7c6b84805c1732af # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@736961f4e98ba796ae0d317296476434da4c1db8 # main
     with:
       command: |
         cargo test --locked --workspace --all-features
@@ -28,7 +28,7 @@ jobs:
     name: Reviewer validation merge gate
     needs: [strict-rust, tests]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@86399778ef5227b16632892d7c6b84805c1732af # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@736961f4e98ba796ae0d317296476434da4c1db8 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
